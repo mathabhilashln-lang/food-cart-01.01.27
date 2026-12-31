@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashwini Food Cart – Quick Essentials, Spices & Marketplace</title>
+  <style>
+    :root {
+      --primary: #0c831f;
+      --primary-dark: #096818;
+      --accent: #f8cb46;
+      --blue: #2874f0;
+      --amber: #ff9900;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 96px; transition: background 0.2s, color 0.2s; }
+
+    .promo-strip {
+      background: #0f172a;
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .promo-strip b { color: #fff; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { cursor: pointer; min-width: 165px; }
+    .brand-logo { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.5px; }
+    .brand-logo span.yellow { color: #eab308; }
+    .brand-logo span.green { color: var(--primary); }
+    .eta-line { font-size: 0.74rem; font-weight: 700; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; display: inline-block; }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      gap: 8px;
+    }
+    .search-wrap:focus-within { border-color: var(--blue); }
+    .search-wrap input { border: none; background: transparent; color: var(--text); width: 100%; font-size: 0.92rem; outline: none; }
+    .clear-search { background: none; border: none; color: var(--muted); font-size: 1rem; cursor: pointer; display: none; }
+    .clear-search.show { display: inline-flex; }
+
+    .header-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .icon-btn {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .container { max-width: 1320px; margin: 0 auto; padding: 16px; }
+
+    .hero {
+      background: linear-gradient(125deg, #096818 0%, #0c831f 48%, #15803d 78%, #eab308 155%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 28px;
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 18px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { font-size: 1.65rem; margin-bottom: 6px; letter-spacing: -0.4px; }
+    .hero p { font-size: 0.92rem; opacity: 0.95; line-height: 1.45; }
+    .hero-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .perk-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .perk-card strong { display: block; font-size: 0.95rem; color: var(--accent); }
+
+    .deals-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .deal-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .deal-tile h4 { font-size: 0.9rem; font-weight: 800; }
+    .deal-tile p { font-size: 0.76rem; color: var(--muted); }
+    .deal-tag { background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 800; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+
+    .gallery-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .gallery-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; flex-wrap: wrap; }
+    .gallery-head h2 { font-size: 1rem; font-weight: 800; }
+    .gallery-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 9px; }
+    .gallery-thumb { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-alt); cursor: pointer; text-align: left; }
+    .gallery-thumb img { width: 100%; height: 78px; object-fit: cover; display: block; }
+    .gallery-thumb span { display: block; padding: 5px 6px; font-size: 0.67rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
+
+    .social-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+    .social-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .social-pill { padding: 6px 12px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.8rem; color: #fff; border: none; cursor: pointer; }
+    .ig { background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    .fb { background: #1877f2; }
+    .yt { background: #ff0000; }
+    .wa { background: #25d366; }
+    .sh { background: var(--blue); }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .categories { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; flex: 1; }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .filter-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .toggle-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .toggle-pill.active { background: #eff6ff; border-color: var(--blue); color: var(--blue); }
+    body.dark .toggle-pill.active { background: #172554; color: #93c5fd; }
+    .sort-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .section-head h2 { font-size: 1.15rem; font-weight: 900; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .discount-badge { position: absolute; top: 10px; left: 10px; background: var(--blue); color: #fff; font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 6px; z-index: 2; }
+    .wish-btn { position: absolute; top: 8px; right: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.92rem; z-index: 2; }
+    .img-wrap { width: 100%; height: 142px; background: var(--surface-alt); border-radius: 10px; margin-bottom: 10px; cursor: pointer; overflow: hidden; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; gap: 4px; flex-wrap: wrap; }
+    .eta-pill { background: #dcfce7; color: #166534; font-size: 0.66rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+    .stock-pill { font-size: 0.66rem; font-weight: 700; color: #b45309; }
+    .rating-pill { font-size: 0.72rem; font-weight: 800; color: #d97706; }
+    .card h3 { font-size: 0.93rem; font-weight: 800; line-height: 1.3; margin-bottom: 2px; cursor: pointer; }
+    .kn-name { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+    .unit { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .card-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+    .price { font-size: 1.04rem; font-weight: 900; display: block; }
+    .mrp { font-size: 0.74rem; color: var(--muted); text-decoration: line-through; }
+    .add-btn { background: #f0fdf4; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 9px; padding: 6px 15px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .stepper { display: flex; align-items: center; background: var(--primary); color: #fff; border-radius: 9px; font-weight: 800; font-size: 0.85rem; }
+    .stepper button { background: transparent; color: #fff; border: none; padding: 6px 9px; font-size: 1rem; font-weight: 800; cursor: pointer; }
+    .stepper span { padding: 0 3px; min-width: 18px; text-align: center; }
+
+    .progress-wrap { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 11px; }
+    .progress-bar { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s; }
+
+    .floating-cart {
+      display: none; position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 540px; background: var(--primary); color: #fff;
+      padding: 13px 18px; border-radius: 14px; box-shadow: 0 10px 28px rgba(12, 131, 31, 0.4);
+      justify-content: space-between; align-items: center; cursor: pointer; z-index: 150; font-weight: 800;
+    }
+    .floating-cart.show { display: flex; }
+
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.56); z-index: 200; justify-content: flex-end; }
+    .overlay.center { justify-content: center; align-items: center; padding: 16px; }
+    .overlay.open { display: flex; }
+
+    .drawer { background: var(--bg); width: 100%; max-width: 470px; height: 100%; display: flex; flex-direction: column; }
+    .drawer-header { background: var(--surface); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+    .close-btn { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--text); }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 13px; }
+    .cart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-bottom: 11px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .cart-item:last-child { border-bottom: none; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .span-2 { grid-column: 1 / -1; }
+    .input-field, .select-field { width: 100%; background: var(--surface-alt); color: var(--text); padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.84rem; outline: none; }
+    .mini-btn { background: var(--surface-alt); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .pay-box { background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 0.82rem; }
+    body.dark .pay-box { background: #172554; color: #dbeafe; border-color: #1d4ed8; }
+    .pay-link-btn { display: inline-block; margin-top: 6px; background: var(--blue); color: #fff; text-decoration: none; padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; }
+    .bill-row { display: flex; justify-content: space-between; font-size: 0.86rem; margin-bottom: 5px; }
+    .bill-row.total { font-size: 1.05rem; font-weight: 900; border-top: 1px dashed var(--border); padding-top: 7px; margin-top: 7px; }
+    .savings-note { background: #dcfce7; color: #166534; font-size: 0.8rem; font-weight: 800; padding: 7px; border-radius: 8px; margin-top: 7px; text-align: center; }
+
+    .drawer-footer { background: var(--surface); padding: 11px 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .whatsapp-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 10px; font-size: 0.96rem; font-weight: 800; cursor: pointer; }
+    .secondary-btn { width: 100%; background: var(--blue); color: #fff; border: none; padding: 10px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+
+    .modal-box { background: var(--surface); border-radius: 16px; max-width: 540px; width: 100%; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
+    footer { margin-top: 38px; background: var(--surface); border-top: 1px solid var(--border); padding: 26px 16px; }
+    .footer-inner { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; font-size: 0.85rem; color: var(--muted); }
+    footer h4 { color: var(--text); margin-bottom: 6px; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .cart-btn { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  
+/* ===== Ashwini Marketplace Pro: responsive commerce layer ===== */
+:root { --market-green:#108a32; --market-yellow:#ffd814; }
+html { scroll-behavior:smooth; }
+body { padding-bottom:105px; }
+.market-topline { background:#102a18; color:#fff; padding:8px 16px; display:flex; justify-content:center; gap:22px; flex-wrap:wrap; font-size:12px; font-weight:700; }
+.market-topline span { opacity:.96; }
+.delivery-location { display:flex; align-items:center; gap:8px; background:var(--surface-alt); border:1px solid var(--border); padding:8px 11px; border-radius:10px; cursor:pointer; min-width:150px; }
+.delivery-location small { display:block; color:var(--muted); font-size:10px; }
+.delivery-location strong { display:block; font-size:12px; max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.header-inner { gap:10px; }
+.search-wrap { position:relative; }
+.search-suggestions { display:none; position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:300; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:var(--shadow); padding:7px; max-height:300px; overflow:auto; }
+.search-suggestions.show { display:block; }
+.search-suggestion { width:100%; text-align:left; border:0; background:transparent; color:var(--text); padding:9px; border-radius:8px; cursor:pointer; display:flex; justify-content:space-between; gap:10px; }
+.search-suggestion:hover { background:var(--surface-alt); }
+.market-benefits { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:12px 0 16px; }
+.market-benefit { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:12px; display:flex; align-items:center; gap:10px; }
+.market-benefit .benefit-icon { font-size:22px; }
+.market-benefit b { display:block; font-size:12px; }
+.market-benefit small { display:block; color:var(--muted); font-size:10px; margin-top:2px; }
+.quick-categories { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.quick-category { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:13px; padding:12px 6px; cursor:pointer; text-align:center; transition:.18s; }
+.quick-category:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:var(--primary); }
+.quick-category .qc-icon { display:block; font-size:25px; margin-bottom:6px; }
+.quick-category b { display:block; font-size:11px; line-height:1.25; }
+.market-section-title { display:flex; align-items:end; justify-content:space-between; gap:10px; margin:22px 0 12px; }
+.market-section-title h2 { font-size:19px; font-weight:900; }
+.market-section-title p { color:var(--muted); font-size:12px; margin-top:3px; }
+.market-section-title button { border:0; background:transparent; color:var(--primary); font-weight:800; cursor:pointer; }
+.product-tools { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin:8px 0 14px; }
+.result-note { color:var(--muted); font-size:12px; font-weight:700; }
+.card { overflow:hidden; }
+.card .img-wrap { height:175px; margin-top:8px; }
+.card .img-wrap img { transition:transform .25s; }
+.card:hover .img-wrap img { transform:scale(1.045); }
+.card .add-btn { min-width:78px; box-shadow:0 2px 5px rgba(16,138,50,.08); }
+.card .meta-row { min-height:22px; }
+.card .stock-pill { max-width:110px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.market-tag { display:inline-flex; align-items:center; gap:4px; color:#08752a; background:#e7f8ec; border-radius:5px; padding:3px 6px; font-size:10px; font-weight:800; }
+.product-card-actions { display:flex; gap:6px; align-items:center; }
+.compare-btn { background:var(--surface-alt); color:var(--muted); border:1px solid var(--border); border-radius:8px; padding:6px 8px; cursor:pointer; font-size:11px; }
+.compare-btn.selected { color:var(--blue); border-color:var(--blue); background:#eff6ff; }
+.flash-banner { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:12px; padding:18px 22px; border-radius:16px; margin:14px 0; color:#fff; background:linear-gradient(110deg,#b91c1c,#ea580c 65%,#f59e0b); }
+.flash-banner h2 { font-size:20px; }
+.flash-banner p { font-size:12px; opacity:.95; margin-top:4px; }
+.flash-banner .flash-side { text-align:right; font-size:13px; font-weight:800; }
+.flash-banner button { margin-top:7px; border:0; border-radius:8px; padding:8px 12px; background:#fff; color:#9a3412; font-weight:900; cursor:pointer; }
+.empty-results { grid-column:1/-1; text-align:center; padding:45px 15px; background:var(--surface); border:1px dashed var(--border); border-radius:14px; color:var(--muted); }
+.empty-results strong { display:block; color:var(--text); margin:8px; }
+.toast-message { position:fixed; left:50%; bottom:88px; transform:translate(-50%,15px); background:#17251b; color:#fff; padding:11px 16px; border-radius:10px; font-size:13px; font-weight:700; z-index:500; opacity:0; pointer-events:none; transition:.2s; box-shadow:var(--shadow); }
+.toast-message.show { opacity:1; transform:translate(-50%,0); }
+.bottom-market-nav { display:none; position:fixed; bottom:0; left:0; right:0; z-index:180; background:var(--surface); border-top:1px solid var(--border); padding:7px 5px calc(7px + env(safe-area-inset-bottom)); grid-template-columns:repeat(5,1fr); box-shadow:0 -5px 20px rgba(0,0,0,.07); }
+.bottom-market-nav button { border:0; background:transparent; color:var(--muted); font-size:10px; font-weight:800; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; }
+.bottom-market-nav button span { font-size:19px; }
+.bottom-market-nav button.active { color:var(--primary); }
+.compare-dock { position:fixed; bottom:80px; right:18px; z-index:160; display:none; background:#17251b; color:#fff; padding:10px 14px; border-radius:12px; box-shadow:var(--shadow); font-size:12px; font-weight:800; cursor:pointer; }
+.compare-dock.show { display:block; }
+@media(max-width:900px) {
+ .market-benefits { grid-template-columns:repeat(2,1fr); }
+ .quick-categories { grid-template-columns:repeat(4,1fr); }
+ .delivery-location { min-width:unset; }
+}
+@media(max-width:600px) {
+ .market-topline { gap:7px 14px; font-size:10px; }
+ .header-inner { padding:9px 10px; gap:8px; }
+ .brand { min-width:calc(100% - 130px); }
+ .brand-logo { font-size:19px; }
+ .delivery-location { order:3; flex:1; }
+ .search-wrap { order:4; flex-basis:100%; min-width:100%; }
+ .header-actions { margin-left:auto; }
+ .header-actions .icon-btn { padding:7px 9px; font-size:11px; }
+ .header-actions .icon-btn:nth-child(2) { display:none; }
+ .market-benefits { gap:7px; }
+ .market-benefit { padding:9px 7px; gap:6px; }
+ .market-benefit .benefit-icon { font-size:18px; }
+ .market-benefit b { font-size:10px; }
+ .market-benefit small { font-size:9px; }
+ .quick-categories { gap:7px; }
+ .quick-category { padding:9px 3px; }
+ .quick-category .qc-icon { font-size:21px; }
+ .quick-category b { font-size:9px; }
+ .flash-banner { grid-template-columns:1fr; padding:15px; }
+ .flash-banner .flash-side { text-align:left; }
+ .card { padding:8px; border-radius:11px; }
+ .card .img-wrap { height:125px; }
+ .card h3 { font-size:12px; }
+ .card .unit { font-size:10px; }
+ .price { font-size:14px; }
+ .mrp { font-size:10px; }
+ .bottom-market-nav { display:grid; }
+ .floating-cart { bottom:66px; }
+ .compare-dock { bottom:125px; right:10px; }
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="promo-strip">
+    <span>⚡ 10–15 min hyperlocal slots</span>
+    <span>Use <b>ASHWINI50</b> (₹50 OFF ≥ ₹299)</span>
+    <span>Use <b>FIRST10</b> (10% OFF)</span>
+  </div>
+
+  <div class="market-topline">
+    <span>⚡ Quick delivery slots</span><span>✓ Quality checked products</span><span>₹0 delivery on eligible orders</span><span>☎ WhatsApp support</span>
+  </div>
+  <header>
+    <div class="header-inner">
+      <button class="delivery-location" onclick="changeDeliveryLocation()" aria-label="Change delivery location">
+        <span style="font-size:19px;">📍</span><span><small>DELIVER TO</small><strong id="delivery-location-label">Choose your location</strong></span><span>⌄</span>
+      </button>
+      <div class="brand" onclick="resetStore()">
+        <div class="brand-logo"><span class="yellow">Ashwini</span> <span class="green">Food Cart</span></div>
+        <div class="eta-line"><span class="dot"></span> Open • Express &amp; Scheduled</div>
+      </div>
+
+      <div class="search-wrap">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Search masalas, spices, seviyan, agarbatti, Kannada names..." oninput="onSearchInput()" />
+        <button class="clear-search" id="clear-search" onclick="clearSearch()" title="Clear search">&times;</button>
+        <div class="search-suggestions" id="search-suggestions"></div>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openDrawer('wish-overlay')">❤️ <span id="wish-count">0</span></button>
+        <button class="icon-btn" onclick="openDrawer('orders-overlay')">📦 Orders (<span id="order-count">0</span>)</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
+        <button class="cart-btn" onclick="openDrawer('cart-overlay')">🛒 <span id="header-cart-text">My Cart</span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div>
+        <h1>Ashwini Food Cart</h1>
+        <p>Quick-commerce convenience meets fresh kitchen batches, whole spices, masala powders, pooja essentials, and value combos—ready for GitHub Pages and WhatsApp checkout.</p>
+      </div>
+      <div class="hero-perks">
+        <div class="perk-card"><strong id="hero-sku-count">49 SKUs</strong>Curated catalog</div>
+        <div class="perk-card"><strong>FREE ≥ ₹299</strong>Zero delivery fee</div>
+        <div class="perk-card"><strong>UPI &amp; Link</strong>Instant invoice copy</div>
+        <div class="perk-card"><strong>24h Replace</strong>Quality guarantee</div>
+      </div>
+    </section>
+
+    <section class="market-benefits" aria-label="Shopping benefits">
+      <div class="market-benefit"><span class="benefit-icon">🚚</span><span><b>Fast local delivery</b><small>Choose an available slot</small></span></div>
+      <div class="market-benefit"><span class="benefit-icon">🥬</span><span><b>Fresh daily batches</b><small>Kitchen & grocery essentials</small></span></div>
+      <div class="market-benefit"><span class="benefit-icon">🔒</span><span><b>Safe ordering</b><small>WhatsApp order confirmation</small></span></div>
+      <div class="market-benefit"><span class="benefit-icon">💚</span><span><b>Value for money</b><small>Offers and combo savings</small></span></div>
+    </section>
+
+    <div class="market-section-title"><div><h2>Shop by category</h2><p>Explore everyday essentials in one place</p></div><button onclick="setCategory('All')">View all →</button></div>
+    <section class="quick-categories">
+      <button class="quick-category" onclick="setCategory('Fresh Food')"><span class="qc-icon">🥣</span><b>Fresh Food</b></button>
+      <button class="quick-category" onclick="setCategory('Groceries')"><span class="qc-icon">🛒</span><b>Groceries</b></button>
+      <button class="quick-category" onclick="setCategory('Vegetables')"><span class="qc-icon">🥦</span><b>Vegetables</b></button>
+      <button class="quick-category" onclick="setCategory('Masala Powders')"><span class="qc-icon">🌶️</span><b>Masalas</b></button>
+      <button class="quick-category" onclick="setCategory('Whole Spices')"><span class="qc-icon">🧂</span><b>Whole Spices</b></button>
+      <button class="quick-category" onclick="setCategory('Dairy')"><span class="qc-icon">🥛</span><b>Dairy & Eggs</b></button>
+      <button class="quick-category" onclick="setCategory('Pooja & Incense')"><span class="qc-icon">🪔</span><b>Pooja</b></button>
+      <button class="quick-category" onclick="setCategory('Combos')"><span class="qc-icon">🎁</span><b>Combos</b></button>
+    </section>
+
+    <section class="flash-banner">
+      <div><h2>Everyday essentials, better value!</h2><p>Explore selected offers and convenient household shopping at Ashwini Food Cart.</p></div>
+      <div class="flash-side">SPECIAL STORE OFFERS<br><button onclick="setCategory('Combos')">Explore value combos →</button></div>
+    </section>
+
+    <section class="deals-strip">
+      <div class="deal-tile" onclick="setCategory('Combos')">
+        <div><h4>Value Combos</h4><p>Save up to 30% on bundles</p></div>
+        <span class="deal-tag">SAVE</span>
+      </div>
+      <div class="deal-tile" onclick="setCategory('Masala Powders')">
+        <div><h4>Masala Powders</h4><p>Chilli, Sambar, Garam &amp; more</p></div>
+        <span class="deal-tag">KITCHEN</span>
+      </div>
+      <div class="deal-tile" onclick="setCategory('Whole Spices')">
+        <div><h4>Whole Spices &amp; Seeds</h4><p>Star anise, cloves, saffron</p></div>
+        <span class="deal-tag">PURE</span>
+      </div>
+      <div class="deal-tile" onclick="setCategory('Pooja & Incense')">
+        <div><h4>Pooja &amp; Agarbatti</h4><p>Bundles, mats &amp; stock packs</p></div>
+        <span class="deal-tag">DAILY</span>
+      </div>
+    </section>
+
+    <section class="gallery-box">
+      <div class="gallery-head">
+        <h2>📸 Uploaded Batch &amp; Stock Photos</h2>
+        <small style="color:var(--muted);">Click any thumbnail to inspect • Files in <code>images/</code></small>
+      </div>
+      <div class="gallery-strip" id="photo-gallery"></div>
+    </section>
+
+    <div class="social-bar">
+      <div><strong>Connect with Ashwini Food Cart:</strong> Daily batch alerts &amp; instant support</div>
+      <div class="social-links" id="social-links"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="categories" id="category-bar"></div>
+      <div class="filter-controls">
+        <button class="toggle-pill" id="fresh-toggle" onclick="toggleFilter('fresh')">🌿 Fresh / Stock</button>
+        <button class="toggle-pill" id="deals-toggle" onclick="toggleFilter('deals')">🏷️ 20%+ OFF</button>
+        <select class="sort-select" id="sort-select" onchange="renderProducts()">
+          <option value="default">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div><h2 id="section-heading">All Products</h2><div class="result-note" id="result-note">Popular picks and everyday essentials</div></div>
+      <span id="item-count" style="font-size:0.84rem;color:var(--muted);font-weight:700;"></span>
+    </div>
+    <div class="grid" id="product-grid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <h4>Ashwini Food Cart</h4>
+        <p>Daily-use essentials, fresh kitchen batches, spices, pooja supplies, and combos.</p>
+      </div>
+      <div>
+        <h4>Payments &amp; Support</h4>
+        <p id="footer-upi"></p>
+        <p id="footer-wa"></p>
+      </div>
+      <div>
+        <h4>Hours &amp; Policies</h4>
+        <p>Open Daily: 6:30 AM – 10:30 PM</p>
+        <p>24-hour replacement guarantee on damaged or wrong items.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating-cart" id="floating-cart" onclick="openDrawer('cart-overlay')">
+    <span id="float-summary">0 items | ₹0</span>
+    <span>View Cart &amp; Checkout &rarr;</span>
+  </div>
+
+  <div class="toast-message" id="toast-message" role="status"></div>
+  <div class="compare-dock" id="compare-dock" onclick="showCompare()">⚖ Compare products (<span id="compare-count">0</span>)</div>
+  <nav class="bottom-market-nav" aria-label="Mobile navigation">
+    <button class="active" onclick="goHome(this)"><span>⌂</span>Home</button>
+    <button onclick="focusStoreSearch()"><span>⌕</span>Search</button>
+    <button onclick="setCategory('All');window.scrollTo({top:document.querySelector('.toolbar').offsetTop-90,behavior:'smooth'})"><span>▦</span>Categories</button>
+    <button onclick="openDrawer('wish-overlay')"><span>♡</span>Wishlist</button>
+    <button onclick="openDrawer('cart-overlay')"><span>🛒</span>Cart</button>
+  </nav>
+
+  <div class="overlay" id="cart-overlay" onclick="if(event.target===this) closeDrawer('cart-overlay')">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>🛒 Cart &amp; Checkout</h3>
+        <button class="close-btn" onclick="closeDrawer('cart-overlay')">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer">
+        <button class="secondary-btn" onclick="openInvoicePreview()">🧾 Preview / Copy Invoice</button>
+        <button class="whatsapp-btn" onclick="placeWhatsAppOrder()">Send Full Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="wish-overlay" onclick="if(event.target===this) closeDrawer('wish-overlay')">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>❤️ Saved Wishlist</h3>
+        <button class="close-btn" onclick="closeDrawer('wish-overlay')">&times;</button>
+      </div>
+      <div class="drawer-body" id="wish-body"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="orders-overlay" onclick="if(event.target===this) closeDrawer('orders-overlay')">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>📦 Past Orders</h3>
+        <button class="close-btn" onclick="closeDrawer('orders-overlay')">&times;</button>
+      </div>
+      <div class="drawer-body" id="orders-body"></div>
+    </div>
+  </div>
+
+  <div class="overlay center" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modal-content"></div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      storeName: "Ashwini Food Cart",
+      whatsappNumber: "919876543210",
+      upiId: "ashwinifoodcart@upi",
+      paymentLink: "https://rzp.io/l/your-link",
+      instagramUrl: "https://instagram.com/",
+      facebookUrl: "https://facebook.com/",
+      youtubeUrl: "https://youtube.com/"
+    };
+
+    const UPLOADED_IMAGES = [
+      "WhatsApp Image 2026-12-30 at 10.08.20 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.17 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.17 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.17 AM (2).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.19 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.19 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.15 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.15 AM (2).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.14 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.14 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.10 AM_2.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.10 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.11 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.11 AM (1).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.11 AM (2).jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.12 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 10.08.08 AM_2.jpeg",
+      "WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg",
+      "WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg",
+      "WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"
+    ];
+
+    function imgPath(filename) { return encodeURI("images/" + filename); }
+
+    function makeSvgImg(label, bg1, bg2, fg = "#ffffff") {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <circle cx="200" cy="118" r="50" fill="rgba(255,255,255,0.18)"/>
+        <text x="200" y="133" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-size="34" font-weight="900">AFC</text>
+        <text x="200" y="216" text-anchor="middle" fill="${fg}" font-family="sans-serif" font-size="21" font-weight="700">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const products = [
+      { id: 1, name: "Morning Breakfast Combo", kn: "", category: "Combos", unit: "Batter + Milk + Eggs", price: 125, mrp: 164, rating: 4.9, stock: "Fresh Batch", shelf: "2 Days", origin: "Ashwini Kitchen", desc: "1 kg Dosa Batter + 500 ml Toned Milk + 6 Farm Eggs.", img: makeSvgImg("Breakfast Combo", "#0c831f", "#16a34a") },
+      { id: 2, name: "Monthly Home Care Saver", kn: "", category: "Combos", unit: "Dishwash + Cleaner + Soap", price: 320, mrp: 455, rating: 4.8, stock: "Only 4 left", shelf: "24 Months", origin: "Bundle Pack", desc: "500 ml Dishwash Gel + 1 L Floor Cleaner + Pack of 4 Bath Soaps.", img: makeSvgImg("Home Saver", "#2563eb", "#0d9488") },
+      { id: 3, name: "Fresh Idli / Dosa Batter", kn: "", category: "Fresh Food", unit: "1 kg", price: 65, mrp: 80, rating: 4.9, stock: "Fresh Batch", shelf: "3 Days", origin: "Made Daily", desc: "Stone-ground rice & urad dal batter.", img: makeSvgImg("Dosa Batter", "#d97706", "#f59e0b") },
+      { id: 4, name: "Fresh Seviyan / Vermicelli Batch", kn: "", category: "Fresh Food", unit: "500 g", price: 55, mrp: 70, rating: 4.9, stock: "Fresh Batch", shelf: "30 Days", origin: "Batch Photo", desc: "Freshly cut white seviyan strands weighed & bundled.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.11 AM.jpeg"), fallback: makeSvgImg("Seviyan Batch", "#ca8a04", "#fef08a", "#1c1c1c") },
+      { id: 5, name: "Seviyan Weighing & Cutting Setup", kn: "", category: "Fresh Food", unit: "1 kg Pack", price: 105, mrp: 130, rating: 4.8, stock: "Fresh Batch", shelf: "30 Days", origin: "Batch Photo", desc: "Hand-inspected batch from tray & scale production.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.12 AM.jpeg"), fallback: makeSvgImg("Seviyan Pack", "#a16207", "#fde047", "#1c1c1c") },
+      { id: 6, name: "Fresh Toned Milk", kn: "", category: "Dairy", unit: "500 ml", price: 27, mrp: 29, rating: 4.8, stock: "In Stock", shelf: "2 Days", origin: "Local Dairy", desc: "Pasteurized daily toned milk.", img: makeSvgImg("Toned Milk", "#0284c7", "#38bdf8") },
+      { id: 7, name: "Farm Fresh Eggs", kn: "", category: "Dairy", unit: "6 pcs", price: 48, mrp: 55, rating: 4.7, stock: "In Stock", shelf: "10 Days", origin: "Farm Direct", desc: "Quality-checked protein-rich eggs.", img: makeSvgImg("Farm Eggs", "#ca8a04", "#eab308") },
+      { id: 8, name: "Organic Toor Dal", kn: "", category: "Groceries", unit: "1 kg", price: 165, mrp: 195, rating: 4.6, stock: "In Stock", shelf: "6 Months", origin: "Karnataka Farms", desc: "Unpolished toor dal for daily meals.", img: makeSvgImg("Toor Dal", "#b45309", "#f59e0b") },
+      { id: 9, name: "Sunflower Cooking Oil", kn: "", category: "Groceries", unit: "1 L", price: 142, mrp: 170, rating: 4.5, stock: "In Stock", shelf: "9 Months", origin: "Refined Pure", desc: "Light cooking oil with Vitamins A & D.", img: makeSvgImg("Cooking Oil", "#d97706", "#facc15") },
+      { id: 10, name: "Premium Basmati Rice", kn: "", category: "Groceries", unit: "1 kg", price: 118, mrp: 145, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Aged Grains", desc: "Aromatic long-grain basmati rice.", img: makeSvgImg("Basmati Rice", "#475569", "#94a3b8") },
+      { id: 11, name: "Fresh Tomatoes", kn: "", category: "Vegetables", unit: "500 g", price: 24, mrp: 35, rating: 4.6, stock: "Fresh Batch", shelf: "4 Days", origin: "Direct Farm", desc: "Ripe red tomatoes handpicked daily.", img: makeSvgImg("Tomatoes", "#dc2626", "#f87171") },
+      { id: 12, name: "Masala Mixture Snack", kn: "", category: "Snacks", unit: "250 g", price: 65, mrp: 80, rating: 4.9, stock: "Only 6 left", shelf: "45 Days", origin: "Ashwini Kitchen", desc: "Crunchy spicy mixture with peanuts.", img: makeSvgImg("Mixture", "#c2410c", "#fb923c") },
+      { id: 13, name: "Liquid Dishwash Gel", kn: "", category: "Cleaning", unit: "500 ml", price: 105, mrp: 125, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Lemon Fresh", desc: "Grease-cutting utensil gel.", img: makeSvgImg("Dishwash Gel", "#0d9488", "#2dd4bf") },
+      { id: 14, name: "Aloe Bath Soap (Pack of 4)", kn: "", category: "Personal Care", unit: "4 x 100g", price: 148, mrp: 180, rating: 4.7, stock: "In Stock", shelf: "24 Months", origin: "Herbal Care", desc: "Moisturizing herbal bathing bars.", img: makeSvgImg("Bath Soaps", "#059669", "#34d399") },
+
+      { id: 15, name: "Chilli Powder", kn: "ಮೆಣಸಿನಕಾಯಿ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 78, mrp: 95, rating: 4.8, stock: "In Stock", shelf: "9 Months", origin: "Masala List", desc: "Vibrant red chilli powder for curries & tadka.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Chilli Powder", "#b91c1c", "#ef4444") },
+      { id: 16, name: "Coriander Powder", kn: "ಧನಿಯಾ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 64, mrp: 80, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Masala List", desc: "Aromatic roasted coriander seed powder.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Coriander", "#65a30d", "#a3e635") },
+      { id: 17, name: "Cumin Powder", kn: "ಜೀರಿಗೆ ಪುಡಿ", category: "Masala Powders", unit: "200 g", price: 72, mrp: 90, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Masala List", desc: "Freshly ground cumin powder.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Cumin Powder", "#92400e", "#d97706") },
+      { id: 18, name: "Turmeric Powder", kn: "ಅರಿಶಿನ ಪುಡಿ", category: "Masala Powders", unit: "200 g", price: 56, mrp: 70, rating: 4.9, stock: "In Stock", shelf: "12 Months", origin: "Masala List", desc: "High-curcumin turmeric powder.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Turmeric", "#ca8a04", "#facc15") },
+      { id: 19, name: "Garam Masala", kn: "ಗರಂ ಮಸಾಲಾ", category: "Masala Powders", unit: "100 g", price: 68, mrp: 85, rating: 4.8, stock: "In Stock", shelf: "9 Months", origin: "Masala List", desc: "Balanced whole-spice blend for gravies.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Garam Masala", "#7c2d12", "#c2410c") },
+      { id: 20, name: "Sambar Powder", kn: "ಸಾಂಬಾರ್ ಪುಡಿ", category: "Masala Powders", unit: "250 g", price: 82, mrp: 100, rating: 4.9, stock: "Fresh Batch", shelf: "9 Months", origin: "Masala List", desc: "Karnataka-style sambar masala powder.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Sambar Powder", "#9a3412", "#ea580c") },
+      { id: 21, name: "Rasam Powder", kn: "ರಸಂ ಪುಡಿ", category: "Masala Powders", unit: "100 g", price: 48, mrp: 60, rating: 4.7, stock: "In Stock", shelf: "9 Months", origin: "Masala List", desc: "Tangy & peppery rasam spice blend.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Rasam Powder", "#b45309", "#f59e0b") },
+      { id: 22, name: "Pepper Powder", kn: "ಮೆಣಸಿನ ಪುಡಿ", category: "Masala Powders", unit: "100 g", price: 92, mrp: 115, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Masala List", desc: "Bold black pepper powder.", img: imgPath("WhatsApp Image 2026-12-30 at 9.35.25 AM_2.jpeg"), fallback: makeSvgImg("Pepper Powder", "#1f2937", "#4b5563") },
+
+      { id: 23, name: "Whole Turmeric", kn: "ಅರಿಶಿನ", category: "Whole Spices", unit: "250 g", price: 74, mrp: 92, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Dried turmeric fingers for grinding & rituals.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Whole Turmeric", "#ca8a04", "#eab308") },
+      { id: 24, name: "Red Chilli", kn: "ಒಣ ಮೆಣಸಿನಕಾಯಿ", category: "Whole Spices", unit: "250 g", price: 88, mrp: 110, rating: 4.8, stock: "In Stock", shelf: "9 Months", origin: "Spices Chart", desc: "Whole dried red chillies for masala & tadka.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Red Chilli", "#dc2626", "#991b1b") },
+      { id: 25, name: "Black Pepper", kn: "ಕಾಳುಮೆಣಸು", category: "Whole Spices", unit: "100 g", price: 96, mrp: 120, rating: 4.9, stock: "In Stock", shelf: "18 Months", origin: "Spices Chart", desc: "Whole bold black peppercorns.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Black Pepper", "#111827", "#334155") },
+      { id: 26, name: "Cumin Seeds", kn: "ಜೀರಿಗೆ", category: "Whole Spices", unit: "200 g", price: 78, mrp: 98, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Aromatic jeera seeds for daily tempering.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Cumin Seeds", "#92400e", "#b45309") },
+      { id: 27, name: "Coriander Seeds", kn: "ಧನಿಯಾ", category: "Whole Spices", unit: "250 g", price: 66, mrp: 84, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Whole dhaniya seeds for roasting & powders.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Coriander Seeds", "#65a30d", "#84cc16") },
+      { id: 28, name: "Mustard Seeds", kn: "ಸಾಸಿವೆ", category: "Whole Spices", unit: "200 g", price: 44, mrp: 58, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Small dark mustard seeds for tadka.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Mustard Seeds", "#1e293b", "#475569") },
+      { id: 29, name: "Fenugreek Seeds", kn: "ಮೆಂತ್ಯ", category: "Whole Spices", unit: "200 g", price: 46, mrp: 60, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Methi seeds for sambar, pickles & batter.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Fenugreek", "#b45309", "#eab308") },
+      { id: 30, name: "Fennel Seeds", kn: "ಸೋಂಪು", category: "Whole Spices", unit: "100 g", price: 52, mrp: 68, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Sweet aromatic saunf / fennel seeds.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Fennel Seeds", "#15803d", "#4ade80") },
+      { id: 31, name: "Whole Cloves", kn: "ಲವಂಗ", category: "Whole Spices", unit: "100 g", price: 145, mrp: 180, rating: 4.9, stock: "Fresh Stock", shelf: "18 Months", origin: "Photo 10.08.14 (1)", desc: "Aromatic whole cloves with buds.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.14 AM (1).jpeg"), fallback: makeSvgImg("Cloves", "#451a03", "#78350f") },
+      { id: 32, name: "Cinnamon Bark / Cassia", kn: "ಚಕ್ಕೆ", category: "Whole Spices", unit: "250 g", price: 110, mrp: 140, rating: 4.7, stock: "Box Stock", shelf: "18 Months", origin: "Photo 10.08.14", desc: "Dried cinnamon/cassia bark sticks.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.14 AM.jpeg"), fallback: makeSvgImg("Cinnamon", "#92400e", "#d6a373") },
+      { id: 33, name: "Cardamom", kn: "ಏಲಕ್ಕಿ", category: "Whole Spices", unit: "50 g", price: 155, mrp: 195, rating: 4.9, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Green elaichi pods for tea, sweets & masala.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Cardamom", "#166534", "#22c55e") },
+      { id: 34, name: "Bay Leaf", kn: "ಬಿರಿಯಾನಿ ಎಲೆ", category: "Whole Spices", unit: "100 g", price: 54, mrp: 70, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Spices Chart", desc: "Fragrant tej patta / bay leaves.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Bay Leaf", "#3f6212", "#65a30d") },
+      { id: 35, name: "Star Anise", kn: "ಚಕ್ರ ಮೊಗ್ಗು", category: "Whole Spices", unit: "100 g", price: 95, mrp: 120, rating: 4.8, stock: "Box Stock", shelf: "18 Months", origin: "Photo 10.08.15 (1)", desc: "Whole star anise pods for biryani & masala.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.15 AM (1).jpeg"), fallback: makeSvgImg("Star Anise", "#7c2d12", "#b45309") },
+      { id: 36, name: "Star Anise (Desiccant Box)", kn: "ಚಕ್ರ ಮೊಗ್ಗು", category: "Whole Spices", unit: "500 g Box", price: 420, mrp: 520, rating: 4.8, stock: "Box Stock", shelf: "18 Months", origin: "Photo 10.08.15 (2)", desc: "Sealed wholesale carton of star anise pods.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.15 AM (2).jpeg"), fallback: makeSvgImg("Star Anise Box", "#7c2d12", "#9a3412") },
+      { id: 37, name: "Nutmeg", kn: "ಜಾಯಿಕಾಯಿ", category: "Whole Spices", unit: "100 g", price: 125, mrp: 155, rating: 4.8, stock: "In Stock", shelf: "18 Months", origin: "Spices Chart", desc: "Whole nutmeg seeds for warm spice blends.", img: imgPath("WhatsApp Image 2026-12-30 at 9.36.44 AM.jpeg"), fallback: makeSvgImg("Nutmeg", "#78350f", "#b45309") },
+      { id: 38, name: "Mace", kn: "ಜಾಪತ್ರೆ", category: "Whole Spices", unit: "50 g", price: 95, mrp: 120, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Photo 9.37.25", desc: "Whole mace blades for biryani & masala.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Mace", "#b45309", "#fbbf24") },
+      { id: 39, name: "Asafoetida", kn: "ಇಂಗು", category: "Whole Spices", unit: "50 g", price: 65, mrp: 80, rating: 4.8, stock: "In Stock", shelf: "18 Months", origin: "Photo 9.37.25", desc: "Strong aromatic hing for tempering.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Asafoetida", "#a16207", "#eab308") },
+      { id: 40, name: "Poppy Seeds", kn: "ಗಸಗಸೆ", category: "Whole Spices", unit: "100 g", price: 135, mrp: 165, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Photo 9.37.25", desc: "Culinary poppy seeds for gravies & sweets.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Poppy Seeds", "#334155", "#64748b") },
+      { id: 41, name: "Dry Ginger", kn: "ಒಣ ಶುಂಠಿ", category: "Whole Spices", unit: "100 g", price: 58, mrp: 75, rating: 4.6, stock: "In Stock", shelf: "12 Months", origin: "Photo 9.37.25", desc: "Dried ginger roots for kashaya & masala.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Dry Ginger", "#a16207", "#d6d3d1") },
+      { id: 42, name: "Garlic", kn: "ಬೆಳ್ಳುಳ್ಳಿ", category: "Whole Spices", unit: "250 g", price: 55, mrp: 70, rating: 4.7, stock: "In Stock", shelf: "15 Days", origin: "Photo 9.37.25", desc: "Firm bulbs of kitchen garlic.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Garlic", "#78716c", "#e7e5e4") },
+      { id: 43, name: "Saffron", kn: "ಕೇಸರಿ", category: "Whole Spices", unit: "1 g", price: 180, mrp: 220, rating: 4.9, stock: "Only 6 left", shelf: "18 Months", origin: "Photo 9.37.25", desc: "Premium saffron strands for desserts & milk.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Saffron", "#ea580c", "#facc15") },
+      { id: 44, name: "Carom Seeds", kn: "ಓಮ", category: "Whole Spices", unit: "100 g", price: 42, mrp: 55, rating: 4.7, stock: "In Stock", shelf: "12 Months", origin: "Photo 9.37.25", desc: "Ajwain / carom seeds for parathas & digestion.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Carom Seeds", "#4d7c0f", "#a3e635") },
+      { id: 45, name: "Sesame Seeds", kn: "ಎಳ್ಳು", category: "Whole Spices", unit: "250 g", price: 62, mrp: 78, rating: 4.8, stock: "In Stock", shelf: "12 Months", origin: "Photo 9.37.25", desc: "White & roasted sesame seeds.", img: imgPath("WhatsApp Image 2026-12-30 at 9.37.25 AM_2.jpeg"), fallback: makeSvgImg("Sesame Seeds", "#ca8a04", "#fef08a") },
+
+      { id: 46, name: "Agarbatti / Incense Sticks (Maroon Pack)", kn: "ಅಗರಬತ್ತಿ", category: "Pooja & Incense", unit: "Carton Stack", price: 180, mrp: 240, rating: 4.8, stock: "Wholesale Stock", shelf: "24 Months", origin: "Photo 10.08.17", desc: "Stacked maroon agarbatti packs.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.17 AM.jpeg"), fallback: makeSvgImg("Agarbatti", "#7f1d1d", "#991b1b") },
+      { id: 47, name: "Maroon & Green Agarbatti Stock", kn: "ಅಗರಬತ್ತಿ", category: "Pooja & Incense", unit: "Bundle Pack", price: 195, mrp: 250, rating: 4.8, stock: "Wholesale Stock", shelf: "24 Months", origin: "Photo 10.08.17 (1)", desc: "Maroon & green incense stacks with sealed sacks.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.17 AM (1).jpeg"), fallback: makeSvgImg("Agarbatti Mix", "#7f1d1d", "#0f766e") },
+      { id: 48, name: "Green Raw Agarbatti Bundles", kn: "ಹಸಿರು ಅಗರಬತ್ತಿ", category: "Pooja & Incense", unit: "1 kg Bundle", price: 210, mrp: 260, rating: 4.7, stock: "Bulk Sack", shelf: "24 Months", origin: "Photo 10.08.19 (1)", desc: "Raw green incense bundles with tape & cutter.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.19 AM (1).jpeg"), fallback: makeSvgImg("Raw Agarbatti", "#047857", "#10b981") },
+      { id: 49, name: "Woven Pooja Mat & Agarbatti Set", kn: "ಪೂಜಾ ಮ್ಯಾಟ್ / ಆಸನ", category: "Pooja & Incense", unit: "1 Set", price: 240, mrp: 300, rating: 4.8, stock: "In Stock", shelf: "Long Life", origin: "Photo 10.08.20 AM", desc: "Striped woven pooja mat/asana with green agarbatti bundles.", img: imgPath("WhatsApp Image 2026-12-30 at 10.08.20 AM.jpeg"), fallback: makeSvgImg("Pooja Set", "#991b1b", "#0f766e") }
+    ];
+
+    const PROMOS = {
+      "ASHWINI50": { type: "flat", value: 50, minOrder: 299 },
+      "FIRST10": { type: "pct", value: 10, minOrder: 100 }
+    };
+
+    let cart = JSON.parse(localStorage.getItem("afc_cart") || "{}");
+    let wishlist = JSON.parse(localStorage.getItem("afc_wish") || "[]");
+    let orders = JSON.parse(localStorage.getItem("afc_orders") || "[]");
+    let customer = JSON.parse(localStorage.getItem("afc_customer") || "{}");
+    let activeCategory = "All";
+    let filterFresh = false;
+    let filterDeals = false;
+    let appliedPromo = null;
+
+    document.getElementById("hero-sku-count").innerText = `${products.length} SKUs`;
+
+    if (localStorage.getItem("afc_theme") === "dark") {
+      document.body.classList.add("dark");
+      document.getElementById("theme-btn").innerText = "☀️";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const dark = document.body.classList.contains("dark");
+      localStorage.setItem("afc_theme", dark ? "dark" : "light");
+      document.getElementById("theme-btn").innerText = dark ? "☀️" : "🌙";
+    }
+
+    function saveAll() {
+      localStorage.setItem("afc_cart", JSON.stringify(cart));
+      localStorage.setItem("afc_wish", JSON.stringify(wishlist));
+      localStorage.setItem("afc_orders", JSON.stringify(orders));
+      localStorage.setItem("afc_customer", JSON.stringify(customer));
+    }
+
+    function onSearchInput() {
+      const q = document.getElementById("search-input").value;
+      document.getElementById("clear-search").classList.toggle("show", q.length > 0);
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      onSearchInput();
+    }
+
+    function toggleFilter(kind) {
+      if (kind === "fresh") { filterFresh = !filterFresh; document.getElementById("fresh-toggle").classList.toggle("active", filterFresh); }
+      if (kind === "deals") { filterDeals = !filterDeals; document.getElementById("deals-toggle").classList.toggle("active", filterDeals); }
+      renderProducts();
+    }
+
+    function renderGallery() {
+      document.getElementById("photo-gallery").innerHTML = UPLOADED_IMAGES.map((fname, idx) => {
+        const fb = makeSvgImg(`Photo ${idx + 1}`, "#334155", "#64748b");
+        return `
+          <button class="gallery-thumb" onclick="openPhotoModal('${fname.replace(/'/g, "\\'")}', ${idx + 1})">
+            <img src="${imgPath(fname)}" alt="${fname}" onerror="this.onerror=null;this.src='${fb}'" />
+            <span>${fname}</span>
+          </button>`;
+      }).join("");
+    }
+
+    function openPhotoModal(fname, idx) {
+      const fb = makeSvgImg(`Photo ${idx}`, "#334155", "#64748b");
+      document.getElementById("modal-content").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeModal()">&times;</button>
+        <h3 style="margin-bottom:8px;">Photo ${idx}: ${fname}</h3>
+        <img src="${imgPath(fname)}" alt="${fname}" onerror="this.onerror=null;this.src='${fb}'" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px;background:var(--surface-alt);" />`;
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function renderSocials() {
+      const waText = encodeURIComponent(`Check out ${CONFIG.storeName} for fresh daily essentials: ${window.location.href}`);
+      document.getElementById("social-links").innerHTML = `
+        <a class="social-pill ig" href="${CONFIG.instagramUrl}" target="_blank">Instagram</a>
+        <a class="social-pill fb" href="${CONFIG.facebookUrl}" target="_blank">Facebook</a>
+        <a class="social-pill yt" href="${CONFIG.youtubeUrl}" target="_blank">YouTube</a>
+        <a class="social-pill wa" href="https://wa.me/${CONFIG.whatsappNumber}?text=${waText}" target="_blank">WhatsApp</a>
+        <button class="social-pill sh" onclick="shareStore()">Share Link</button>
+      `;
+      document.getElementById("footer-upi").innerText = `UPI ID: ${CONFIG.upiId}`;
+      document.getElementById("footer-wa").innerText = `WhatsApp Support: +${CONFIG.whatsappNumber}`;
+    }
+
+    function shareStore() {
+      if (navigator.share) navigator.share({ title: CONFIG.storeName, url: window.location.href });
+      else { navigator.clipboard?.writeText(window.location.href); alert("Store link copied!"); }
+    }
+
+    function renderCategories() {
+      const cats = ["All", ...new Set(products.map(p => p.category))];
+      document.getElementById("category-bar").innerHTML = cats.map(c =>
+        `<button class="cat-chip ${c === activeCategory ? 'active' : ''}" onclick="setCategory('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.getElementById("section-heading").innerText = cat === "All" ? "All Products" : cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetStore() {
+      clearSearch();
+      filterFresh = false;
+      filterDeals = false;
+      document.getElementById("fresh-toggle").classList.remove("active");
+      document.getElementById("deals-toggle").classList.remove("active");
+      document.getElementById("sort-select").value = "default";
+      setCategory("All");
+    }
+
+    function toggleWish(id) {
+      wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist, id];
+      saveAll(); renderWish(); renderProducts();
+    }
+
+    function renderWish() {
+      document.getElementById("wish-count").innerText = wishlist.length;
+      const el = document.getElementById("wish-body");
+      if (!wishlist.length) { el.innerHTML = `<p style="text-align:center;color:var(--muted);padding:30px;">No saved items yet.</p>`; return; }
+      el.innerHTML = wishlist.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return "";
+        return `<div class="cart-card" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>${p.name}</strong>${p.kn ? ` <small style="color:var(--muted)">(${p.kn})</small>` : ""}<br><small style="color:var(--muted)">${p.unit} • ₹${p.price}</small></div>
+          <div style="display:flex;gap:6px;"><button class="add-btn" onclick="updateQty(${p.id},1)">+ Add</button><button class="mini-btn" onclick="toggleWish(${p.id})">✕</button></div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderOrders() {
+      document.getElementById("order-count").innerText = orders.length;
+      const el = document.getElementById("orders-body");
+      if (!orders.length) { el.innerHTML = `<p style="text-align:center;color:var(--muted);padding:30px;">No past orders on this device yet.</p>`; return; }
+      el.innerHTML = orders.slice().reverse().map(o => `
+        <div class="cart-card">
+          <div style="display:flex;justify-content:space-between;"><strong>${o.id}</strong><span style="color:var(--primary);font-weight:800;">₹${o.total}</span></div>
+          <small style="color:var(--muted)">${o.date} • ${o.payment}</small>
+          <div style="font-size:0.82rem;margin-top:6px;">${o.summary}</div>
+          <button class="mini-btn" style="margin-top:8px;" onclick='reorder(${JSON.stringify(o.cart)})'>Reorder Items</button>
+        </div>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const sort = document.getElementById("sort-select").value;
+      let list = products.filter(p => {
+        const off = p.mrp > p.price ? ((p.mrp - p.price) / p.mrp) * 100 : 0;
+        const catMatch = activeCategory === "All" || p.category === activeCategory;
+        const qMatch = !q || p.name.toLowerCase().includes(q) || p.kn.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const freshMatch = !filterFresh || /fresh|stock|batch/i.test(p.stock);
+        const dealMatch = !filterDeals || off >= 20;
+        return catMatch && qMatch && freshMatch && dealMatch;
+      });
+
+      if (sort === "price-low") list.sort((a, b) => a.price - b.price);
+      if (sort === "price-high") list.sort((a, b) => b.price - a.price);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+      if (sort === "discount") list.sort((a, b) => ((b.mrp - b.price) / b.mrp) - ((a.mrp - a.price) / a.mrp));
+
+      document.getElementById("item-count").innerText = `${list.length} items`;
+      document.getElementById("product-grid").innerHTML = list.map(p => {
+        const qty = cart[p.id] || 0;
+        const off = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        const liked = wishlist.includes(p.id);
+        const fallbackAttr = p.fallback ? `onerror="this.onerror=null;this.src='${p.fallback}'"` : "";
+        return `
+          <div class="card">
+            ${off > 0 ? `<span class="discount-badge">${off}% OFF</span>` : ""}
+            <button class="wish-btn" onclick="toggleWish(${p.id})">${liked ? "❤️" : "🤍"}</button>
+            <div class="img-wrap" onclick="openQuickView(${p.id})">
+              <img src="${p.img}" alt="${p.name}" ${fallbackAttr} />
+            </div>
+            <div class="meta-row">
+              <span class="eta-pill">10 MINS</span>
+              <span class="stock-pill">${p.stock}</span>
+              <span class="rating-pill">★ ${p.rating}</span>
+            </div>
+            <h3 onclick="openQuickView(${p.id})">${p.name}</h3>
+            ${p.kn ? `<div class="kn-name">${p.kn}</div>` : ""}
+            <p class="unit">${p.unit}</p>
+            <div class="card-footer">
+              <div><span class="price">₹${p.price}</span>${p.mrp > p.price ? `<span class="mrp">₹${p.mrp}</span>` : ""}</div>
+              ${qty === 0
+                ? `<button class="add-btn" onclick="updateQty(${p.id},1)">ADD</button>`
+                : `<div class="stepper"><button onclick="updateQty(${p.id},-1)">−</button><span>${qty}</span><button onclick="updateQty(${p.id},1)">+</button></div>`
+              }
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openQuickView(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const fallbackAttr = p.fallback ? `onerror="this.onerror=null;this.src='${p.fallback}'"` : "";
+      document.getElementById("modal-content").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeModal()">&times;</button>
+        <div style="background:var(--surface-alt);border-radius:12px;overflow:hidden;margin-bottom:10px;height:220px;">
+          <img src="${p.img}" alt="${p.name}" ${fallbackAttr} style="width:100%;height:100%;object-fit:cover;" />
+        </div>
+        <h3>${p.name} ${p.kn ? `<small style="color:var(--muted)">(${p.kn})</small>` : ""} <span class="rating-pill">★ ${p.rating}</span></h3>
+        <p style="font-size:0.84rem;color:var(--muted);margin:4px 0 8px;">${p.category} • ${p.unit} • ${p.stock}</p>
+        <p style="font-size:0.9rem;line-height:1.45;">${p.desc}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;font-size:0.82rem;">
+          <div class="cart-card" style="margin:0;"><strong>Shelf Life:</strong> ${p.shelf}</div>
+          <div class="cart-card" style="margin:0;"><strong>Source:</strong> ${p.origin}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:1.3rem;font-weight:900;">₹${p.price}</span>
+          <button class="cart-btn" onclick="updateQty(${p.id},1);closeModal();">Add to Cart</button>
+        </div>`;
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function reorder(savedCart) { cart = { ...savedCart }; saveAll(); renderProducts(); updateCartUI(); closeDrawer("orders-overlay"); openDrawer("cart-overlay"); }
+    function updateQty(id, delta) { cart[id] = (cart[id] || 0) + delta; if (cart[id] <= 0) delete cart[id]; saveAll(); renderProducts(); updateCartUI(); }
+
+    function applyPromo() {
+      const code = (document.getElementById("promo-input")?.value || "").trim().toUpperCase();
+      if (!PROMOS[code]) return alert("Invalid code. Use ASHWINI50 or FIRST10.");
+      const { itemTotal } = getTotals();
+      if (itemTotal < PROMOS[code].minOrder) return alert(`Minimum order ₹${PROMOS[code].minOrder} required.`);
+      appliedPromo = code;
+      updateCartUI();
+    }
+
+    function getTotals() {
+      let count = 0, itemTotal = 0, mrpTotal = 0;
+      const items = Object.entries(cart).map(([id, qty]) => {
+        const p = products.find(x => x.id === Number(id));
+        if (!p) return null;
+        count += qty; itemTotal += p.price * qty; mrpTotal += p.mrp * qty;
+        return { ...p, qty, sub: p.price * qty };
+      }).filter(Boolean);
+
+      let promoDiscount = 0;
+      if (appliedPromo && PROMOS[appliedPromo] && itemTotal >= PROMOS[appliedPromo].minOrder) {
+        const pr = PROMOS[appliedPromo];
+        promoDiscount = pr.type === "flat" ? pr.value : Math.round((itemTotal * pr.value) / 100);
+      } else { appliedPromo = null; }
+
+      const delivery = itemTotal === 0 || itemTotal >= 299 ? 0 : 25;
+      const grandTotal = Math.max(0, itemTotal - promoDiscount + delivery);
+      const totalSavings = (mrpTotal - itemTotal) + promoDiscount;
+      return { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings };
+    }
+
+    function syncCustomerField(key, val) { customer[key] = val; saveAll(); }
+    function detectLocation() {
+      if (!navigator.geolocation) return alert("Geolocation not supported.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        const coords = `GPS: ${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+        customer.landmark = coords; saveAll();
+        const el = document.getElementById("c-landmark");
+        if (el) el.value = coords;
+      }, () => alert("Could not fetch GPS. Please type your landmark manually."));
+    }
+    function copyUpi() { navigator.clipboard?.writeText(CONFIG.upiId); alert(`UPI ID copied: ${CONFIG.upiId}`); }
+
+    function updateCartUI() {
+      const { items, count, itemTotal, promoDiscount, delivery, grandTotal, totalSavings } = getTotals();
+      document.getElementById("header-cart-text").innerText = count ? `${count} • ₹${grandTotal}` : "My Cart";
+      const floatBar = document.getElementById("floating-cart");
+      floatBar.classList.toggle("show", count > 0);
+      document.getElementById("float-summary").innerText = `${count} item${count > 1 ? "s" : ""} | ₹${grandTotal}`;
+
+      const body = document.getElementById("drawer-body");
+      if (!count) { body.innerHTML = `<div style="text-align:center;padding:36px;color:var(--muted);">🛒<br><br><strong>Your cart is empty</strong></div>`; return; }
+
+      const freeGap = Math.max(0, 299 - itemTotal);
+      const pct = Math.min(100, Math.round((itemTotal / 299) * 100));
+      const itemsHtml = items.map(i => `
+        <div class="cart-item">
+          <div style="flex:1;"><strong>${i.name}</strong><br><small style="color:var(--muted)">${i.unit} • ₹${i.price} each</small></div>
+          <div class="stepper"><button onclick="updateQty(${i.id},-1)">−</button><span>${i.qty}</span><button onclick="updateQty(${i.id},1)">+</button></div>
+        </div>`).join("");
+
+      body.innerHTML = `
+        <div class="progress-wrap">
+          <div style="font-size:0.8rem;font-weight:700;">${freeGap === 0 ? "🎉 Unlocked FREE Delivery!" : `Add ₹${freeGap} more for FREE delivery`}</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="cart-card">${itemsHtml}</div>
+        <div class="cart-card">
+          <div style="display:flex;gap:6px;">
+            <input id="promo-input" class="input-field" placeholder="Promo: ASHWINI50 / FIRST10" value="${appliedPromo || ""}" />
+            <button class="mini-btn" style="background:var(--blue);color:#fff;" onclick="applyPromo()">Apply</button>
+          </div>
+          <div style="margin-top:10px;">
+            <div class="bill-row"><span>Item Total</span><span>₹${itemTotal}</span></div>
+            ${promoDiscount ? `<div class="bill-row" style="color:var(--primary);font-weight:700;"><span>Promo (${appliedPromo})</span><span>−₹${promoDiscount}</span></div>` : ""}
+            <div class="bill-row"><span>Delivery</span><span>${delivery === 0 ? "FREE" : "₹" + delivery}</span></div>
+            <div class="bill-row total"><span>Grand Total</span><span>₹${grandTotal}</span></div>
+            ${totalSavings > 0 ? `<div class="savings-note">🎉 Total Savings: ₹${totalSavings}</div>` : ""}
+          </div>
+        </div>
+        <div class="cart-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">Customer Details</strong>
+            <button class="mini-btn" onclick="detectLocation()">📍 Auto GPS</button>
+          </div>
+          <div class="form-grid">
+            <input class="input-field" placeholder="Full Name *" value="${customer.name || ""}" oninput="syncCustomerField('name',this.value)" />
+            <input class="input-field" placeholder="Mobile Number *" value="${customer.phone || ""}" oninput="syncCustomerField('phone',this.value)" />
+            <input class="input-field" placeholder="Alternate Phone" value="${customer.altPhone || ""}" oninput="syncCustomerField('altPhone',this.value)" />
+            <input class="input-field" placeholder="Email Address" value="${customer.email || ""}" oninput="syncCustomerField('email',this.value)" />
+            <input class="input-field" placeholder="House / Flat No. *" value="${customer.house || ""}" oninput="syncCustomerField('house',this.value)" />
+            <input class="input-field" placeholder="Street / Area *" value="${customer.street || ""}" oninput="syncCustomerField('street',this.value)" />
+            <input class="input-field" placeholder="City *" value="${customer.city || ""}" oninput="syncCustomerField('city',this.value)" />
+            <input class="input-field" placeholder="Pincode *" value="${customer.pincode || ""}" oninput="syncCustomerField('pincode',this.value)" />
+            <input id="c-landmark" class="input-field span-2" placeholder="Landmark / GPS" value="${customer.landmark || ""}" oninput="syncCustomerField('landmark',this.value)" />
+            <select class="select-field span-2" onchange="syncCustomerField('slot',this.value)">
+              <option ${customer.slot==="Instant (10–15 mins)"?"selected":""}>Instant (10–15 mins)</option>
+              <option ${customer.slot==="Morning (7 AM – 10 AM)"?"selected":""}>Morning (7 AM – 10 AM)</option>
+              <option ${customer.slot==="Afternoon (12 PM – 3 PM)"?"selected":""}>Afternoon (12 PM – 3 PM)</option>
+              <option ${customer.slot==="Evening (5 PM – 8 PM)"?"selected":""}>Evening (5 PM – 8 PM)</option>
+            </select>
+            <input class="input-field span-2" placeholder="Delivery Note" value="${customer.note || ""}" oninput="syncCustomerField('note',this.value)" />
+          </div>
+        </div>
+        <div class="cart-card">
+          <strong style="font-size:0.9rem;">Payment Method</strong>
+          <select class="select-field" style="margin-top:6px;" onchange="syncCustomerField('payment',this.value)">
+            <option ${customer.payment==="Online Payment Link"?"selected":""}>Online Payment Link</option>
+            <option ${customer.payment==="UPI Transfer (UTR Attached)"?"selected":""}>UPI Transfer (UTR Attached)</option>
+            <option ${customer.payment==="Cash on Delivery (COD)"?"selected":""}>Cash on Delivery (COD)</option>
+          </select>
+          <input class="input-field" style="margin-top:6px;" placeholder="UPI UTR / Transaction Ref" value="${customer.utr || ""}" oninput="syncCustomerField('utr',this.value)" />
+          <div class="pay-box">
+            <div><strong>UPI ID:</strong> ${CONFIG.upiId} <button class="mini-btn" onclick="copyUpi()">Copy</button></div>
+            <a class="pay-link-btn" href="${CONFIG.paymentLink}" target="_blank">Pay ₹${grandTotal} via Payment Link &rarr;</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildInvoiceText(orderId) {
+      const { items, itemTotal, promoDiscount, delivery, grandTotal } = getTotals();
+      const c = customer;
+      return [
+        `*${CONFIG.storeName.toUpperCase()} – ORDER INVOICE*`,
+        `Order ID: ${orderId}`,
+        ...items.map(i => `• ${i.name} (${i.unit}) × ${i.qty} = ₹${i.sub}`),
+        `Item Total: ₹${itemTotal}`,
+        promoDiscount ? `Discount (${appliedPromo}): −₹${promoDiscount}` : null,
+        `Delivery: ${delivery === 0 ? "FREE" : "₹" + delivery}`,
+        `*Grand Total: ₹${grandTotal}*`,
+        `Slot: ${c.slot || "Instant (10–15 mins)"}`,
+        `Payment: ${c.payment || "Online Payment Link"}${c.utr ? " | UTR: " + c.utr : ""}`,
+        `Customer: ${c.name || "-"} | Ph: ${c.phone || "-"}`,
+        `Address: ${c.house || ""}, ${c.street || ""}, ${c.city || ""} - ${c.pincode || ""}`
+      ].filter(Boolean).join("\n");
+    }
+
+    function openInvoicePreview() {
+      const { count } = getTotals();
+      if (!count) return alert("Cart is empty.");
+      const id = "AFC-" + Math.floor(100000 + Math.random() * 900000);
+      const text = buildInvoiceText(id);
+      document.getElementById("modal-content").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeModal()">&times;</button>
+        <h3 style="margin-bottom:10px;">Invoice Preview</h3>
+        <pre style="white-space:pre-wrap;background:var(--surface-alt);padding:12px;border-radius:10px;font-size:0.82rem;">${text}</pre>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="secondary-btn" onclick="navigator.clipboard?.writeText(\`${text.replace(/`/g,"'")}\`);alert('Copied!');">Copy Invoice</button>
+          <button class="whatsapp-btn" onclick="closeModal();placeWhatsAppOrder('${id}');">Send WhatsApp</button>
+        </div>`;
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    function placeWhatsAppOrder(existingId) {
+      const { items, count, grandTotal } = getTotals();
+      if (!count) return alert("Add items to cart first.");
+      if (!customer.name || !customer.phone || !customer.house || !customer.city) return alert("Please fill Name, Mobile, House/Flat No., and City.");
+      const orderId = existingId || "AFC-" + Math.floor(100000 + Math.random() * 900000);
+      const text = buildInvoiceText(orderId);
+      orders.push({ id: orderId, date: new Date().toLocaleString(), total: grandTotal, payment: customer.payment || "Online Payment Link", summary: items.map(i => `${i.name} ×${i.qty}`).join(", "), cart: { ...cart } });
+      saveAll(); renderOrders();
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function openDrawer(id) { document.getElementById(id).classList.add("open"); }
+    function closeDrawer(id) { document.getElementById(id).classList.remove("open"); }
+    function closeModal() { document.getElementById("modal-overlay").classList.remove("open"); }
+
+
+    // ===== Marketplace Pro enhancements =====
+    let comparedProducts = [];
+    let recentlyViewed = [];
+    let deliveryLocation = localStorage.getItem("afc_delivery_location") || "";
+    let toastTimer = null;
+
+    function showToast(message) {
+      const el = document.getElementById("toast-message");
+      if (!el) return;
+      el.textContent = message;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function changeDeliveryLocation() {
+      const current = deliveryLocation || "";
+      const value = prompt("Enter your area, locality or PIN code for delivery:", current);
+      if (value === null) return;
+      const clean = value.trim();
+      if (!clean) { showToast("Please enter a delivery area."); return; }
+      deliveryLocation = clean;
+      localStorage.setItem("afc_delivery_location", clean);
+      document.getElementById("delivery-location-label").textContent = clean;
+      showToast("Delivery location updated.");
+    }
+
+    function focusStoreSearch() {
+      const input = document.getElementById("search-input");
+      input.focus();
+      input.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+
+    function goHome(button) {
+      document.querySelectorAll(".bottom-market-nav button").forEach(b => b.classList.remove("active"));
+      if (button) button.classList.add("active");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function updateSearchSuggestions() {
+      const input = document.getElementById("search-input");
+      const panel = document.getElementById("search-suggestions");
+      if (!input || !panel) return;
+      const q = input.value.trim().toLowerCase();
+      if (!q) { panel.classList.remove("show"); panel.innerHTML = ""; return; }
+      const matches = products.filter(p =>
+        [p.name,p.kn,p.category,p.desc].some(v => String(v || "").toLowerCase().includes(q))
+      ).slice(0,5);
+      panel.innerHTML = matches.length ? matches.map(p =>
+        `<button class="search-suggestion" onclick="chooseSearchSuggestion(${p.id})"><span>🔎 ${p.name}<small style="display:block;color:var(--muted);margin-top:2px;">${p.category} · ${p.unit}</small></span><b>₹${p.price}</b></button>`
+      ).join("") : `<div style="padding:12px;color:var(--muted);font-size:12px;">No matching products. Try another keyword.</div>`;
+      panel.classList.add("show");
+    }
+
+    function chooseSearchSuggestion(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("search-input").value = p.name;
+      document.getElementById("search-suggestions").classList.remove("show");
+      setCategory("All");
+      renderProducts();
+      openQuickView(id);
+    }
+
+    function toggleCompare(id) {
+      if (comparedProducts.includes(id)) comparedProducts = comparedProducts.filter(x => x !== id);
+      else if (comparedProducts.length >= 3) { showToast("Compare up to 3 products at a time."); return; }
+      else comparedProducts.push(id);
+      const dock = document.getElementById("compare-dock");
+      dock.classList.toggle("show", comparedProducts.length > 0);
+      document.getElementById("compare-count").textContent = comparedProducts.length;
+      renderProducts();
+      showToast(comparedProducts.includes(id) ? "Added to comparison." : "Removed from comparison.");
+    }
+
+    function showCompare() {
+      const list = comparedProducts.map(id => products.find(p => p.id === id)).filter(Boolean);
+      if (!list.length) return;
+      document.getElementById("modal-content").innerHTML = `
+        <button class="close-btn" style="position:absolute;top:10px;right:14px;" onclick="closeModal()">&times;</button>
+        <h3 style="margin-bottom:12px;">Compare products</h3>
+        <div style="overflow:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--border);">Feature</th>${list.map(p=>`<th style="padding:8px;border-bottom:1px solid var(--border);">${p.name}</th>`).join("")}</tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border);">Price</td>${list.map(p=>`<td style="padding:8px;text-align:center;border-bottom:1px solid var(--border);"><b>₹${p.price}</b></td>`).join("")}</tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border);">Pack</td>${list.map(p=>`<td style="padding:8px;text-align:center;border-bottom:1px solid var(--border);">${p.unit}</td>`).join("")}</tr>
+          <tr><td style="padding:8px;border-bottom:1px solid var(--border);">Rating</td>${list.map(p=>`<td style="padding:8px;text-align:center;border-bottom:1px solid var(--border);">★ ${p.rating}</td>`).join("")}</tr>
+          <tr><td style="padding:8px;">Availability</td>${list.map(p=>`<td style="padding:8px;text-align:center;">${p.stock}</td>`).join("")}</tr>
+        </table></div>
+        <button class="secondary-btn" style="margin-top:12px;" onclick="comparedProducts=[];document.getElementById('compare-dock').classList.remove('show');renderProducts();closeModal();">Clear comparison</button>`;
+      document.getElementById("modal-overlay").classList.add("open");
+    }
+
+    // Wrap the existing search handler so suggestions update as the customer types.
+    const originalOnSearchInput = onSearchInput;
+    onSearchInput = function() {
+      originalOnSearchInput();
+      updateSearchSuggestions();
+    };
+
+    // Close suggestions when the customer taps elsewhere.
+    document.addEventListener("click", function(event) {
+      const wrap = document.querySelector(".search-wrap");
+      const panel = document.getElementById("search-suggestions");
+      if (wrap && panel && !wrap.contains(event.target)) panel.classList.remove("show");
+    });
+
+    // Add product comparison controls to the existing product cards.
+    const originalRenderProducts = renderProducts;
+    renderProducts = function() {
+      originalRenderProducts();
+      document.querySelectorAll("#product-grid .card").forEach(card => {
+        const title = card.querySelector("h3");
+        if (!title) return;
+        const product = products.find(p => p.name === title.textContent);
+        if (!product) return;
+        const footer = card.querySelector(".card-footer");
+        if (!footer || footer.querySelector(".compare-btn")) return;
+        const btn = document.createElement("button");
+        btn.className = "compare-btn" + (comparedProducts.includes(product.id) ? " selected" : "");
+        btn.textContent = comparedProducts.includes(product.id) ? "✓ Compare" : "⚖ Compare";
+        btn.onclick = () => toggleCompare(product.id);
+        footer.appendChild(btn);
+      });
+      const note = document.getElementById("result-note");
+      if (note) note.textContent = document.getElementById("search-input").value.trim()
+        ? `Showing matches for “${document.getElementById("search-input").value.trim()}”`
+        : "Browse popular picks, fresh batches and everyday essentials";
+    };
+
+    const originalOpenQuickView = openQuickView;
+    openQuickView = function(id) {
+      recentlyViewed = [id, ...recentlyViewed.filter(x => x !== id)].slice(0,8);
+      originalOpenQuickView(id);
+    };
+
+    if (deliveryLocation) document.getElementById("delivery-location-label").textContent = deliveryLocation;
+
+
+    renderGallery();
+    renderSocials();
+    renderCategories();
+    renderProducts();
+    renderWish();
+    renderOrders();
+    updateCartUI();
+  </script>
+</body>
+</html>
